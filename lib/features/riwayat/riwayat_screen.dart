@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/theme_provider.dart';
 import '../../shared/widgets/bugarin_header.dart';
 import '../auth/models/progress_cycle.dart';
+import 'cycle_number.dart';
 import 'data/riwayat_providers.dart';
 import 'models/daily_log.dart';
 
@@ -30,6 +31,7 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
           loading: () => const Center(child: CircularProgressIndicator(color: _primaryOrange)),
           error: (err, _) => _buildError('Gagal memuat riwayat.'),
           data: (cycles) {
+            final cycleNumbers = buildCycleNumberMap(cycles);
             final filtered = _filter(cycles);
             return RefreshIndicator(
               color: _primaryOrange,
@@ -62,7 +64,10 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
                   else
                     ...filtered.map((cycle) => Padding(
                           padding: const EdgeInsets.only(bottom: 16),
-                          child: _CycleCard(cycle: cycle),
+                          child: _CycleCard(
+                            cycle: cycle,
+                            cycleNumber: cycleNumbers[cycle.id] ?? 1,
+                          ),
                         )),
                   const SizedBox(height: 120),
                 ],
@@ -184,8 +189,9 @@ String _labelTujuan(String tujuan) {
 
 class _CycleCard extends StatefulWidget {
   final ProgressCycle cycle;
+  final int cycleNumber;
 
-  const _CycleCard({required this.cycle});
+  const _CycleCard({required this.cycle, required this.cycleNumber});
 
   @override
   State<_CycleCard> createState() => _CycleCardState();
@@ -227,7 +233,7 @@ class _CycleCardState extends State<_CycleCard> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Siklus #${cycle.id}',
+                      Text('Siklus #${widget.cycleNumber}',
                           style: TextStyle(color: context.textSecondary, fontSize: 12, fontWeight: FontWeight.w500)),
                       if (cycle.isActive)
                         Container(
