@@ -5,6 +5,7 @@
 class ProgressCycle {
   final int id;
   final int klienId;
+  final int? nomorSiklus;
   final double bbAwalKg;
   final double bbTujuanKg;
   final String tujuan; // 'turun_bb' | 'naik_bb'
@@ -18,6 +19,7 @@ class ProgressCycle {
   const ProgressCycle({
     required this.id,
     required this.klienId,
+    this.nomorSiklus,
     required this.bbAwalKg,
     required this.bbTujuanKg,
     required this.tujuan,
@@ -35,6 +37,7 @@ class ProgressCycle {
     return ProgressCycle(
       id: (json['id'] as num?)?.toInt() ?? 0,
       klienId: (json['klienId'] as num?)?.toInt() ?? 0,
+      nomorSiklus: (json['nomorSiklus'] as num?)?.toInt(),
       bbAwalKg: (json['bbAwalKg'] as num?)?.toDouble() ?? 0,
       bbTujuanKg: (json['bbTujuanKg'] as num?)?.toDouble() ?? 0,
       tujuan: json['tujuan'] as String? ?? 'turun_bb',
